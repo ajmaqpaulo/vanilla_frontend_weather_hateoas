@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Weather HATEOAS . 05</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="brand">
+        <span class="brand-mark">PA</span>
+        <div class="brand-meta">
+          <p class="eyebrow">05 . portfolio</p>
+          <p class="brand-title">Weather HATEOAS</p>
+        </div>
+      </div>
+      <span id="health-pill" class="pill pill-idle">
+        <span class="pill-dot"></span>checking
+      </span>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <h1>
+          Follow the
+          <span class="grad">links</span>,
+          discover the API.
+        </h1>
+        <p>
+          Every response from the Express backend ships with a
+          <code>_links</code> object. This page is a Level&nbsp;3 client &mdash;
+          it makes ONE request to the root, then walks the API by clicking
+          links the server provided.
+        </p>
+        <div class="version-switch">
+          <span class="eyebrow">API version</span>
+          <button id="btn-v1" class="version-btn version-btn-active" data-version="v1">v1</button>
+          <button id="btn-v2" class="version-btn" data-version="v2">v2</button>
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="card card-strong">
+          <p class="eyebrow">Address bar</p>
+          <p id="current-url" class="url-display">/</p>
+          <div class="hud-row">
+            <span><span class="eyebrow">Rate limit</span> <strong id="rl-remaining" class="num">--</strong> / <strong id="rl-limit" class="num">--</strong></span>
+            <span><span class="eyebrow">Reset</span> <strong id="rl-reset" class="num">--</strong> s</span>
+            <span><span class="eyebrow">Request id</span> <code id="req-id">--</code></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <p class="eyebrow">Response payload</p>
+          <pre id="payload" class="json-block">// click a link to fetch</pre>
+        </div>
+
+        <div class="card">
+          <p class="eyebrow">_links discovered</p>
+          <ul id="links" class="link-list">
+            <li class="link-placeholder">Start by clicking <strong>Discover root</strong>.</li>
+          </ul>
+          <button id="btn-root" class="primary-btn">Discover root</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      Built by <strong>PAANDRADE</strong> . App 05 . vanilla HTML/CSS/JS . Express . CockroachDB
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
